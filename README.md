@@ -1,7 +1,7 @@
-# 🤗 Hugging Face packaging using GitHub Container Registry
+# Publish a tested GPT-2 container
 
-Learn how to create a container and package it with GitHub Actions. This repository gives you a good starting point for a Dockerfile, GitHub Actions workflow, and Python code.
+Pushes to main and manual runs build the image, test a local CPU service and publish the tested image to GHCR by commit SHA. Pull requests run a build check without publication. The CI smoke test uses an ephemeral study key, checks unauthorized requests, rejects invalid input and exercises the token budget and event counters.
 
-The web application uses FastAPI with Hugging Face and exposes a single endpoint that you can interact with it. 
+To run the image locally, set STUDY_KEY to a fresh random value and use `docker run --rm --read-only --tmpfs /tmp -e STUDY_KEY -p 127.0.0.1:8000:8000 IMAGE`. Use the bearer key with POST /generate and GET /stats. GET /version/gpt2 returns revision 2. The temporary SQLite counters reset on restart.
 
-Fork this repository and run the GitHub Actions as-is so that you can register your own containerized application with no modifications needed.
+This educational fork uses [GPT-2](https://huggingface.co/openai-community/gpt2) for generated text. Keep it isolated. The course dependencies are historical. See [model license](GPT2-LICENSE) and the upstream [service license](LICENSE).
